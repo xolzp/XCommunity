@@ -26,7 +26,7 @@
   body {
     background: var(--bg); color: var(--text);
     font-family: 'Onest', -apple-system, sans-serif;
-    min-height: 100vh; display: flex; flex-direction: column;
+    min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
     padding: env(safe-area-inset-top, 0px) 24px env(safe-area-inset-bottom, 0px);
     overflow-x: hidden; transition: background .25s, color .25s;
   }
@@ -55,7 +55,9 @@
   .lang-toggle button.active { background: var(--accent); color: var(--accent-ink); }
   .round-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--panel); border: 1px solid var(--line); color: var(--text);
     font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-  .burger { display: none; }
+  .tools { display: flex; align-items: center; gap: 14px; }
+  .mbtns { display: none; gap: 8px; }
+  .header { position: relative; }
   button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
   main { width: 100%; max-width: 1200px; margin: 0 auto; flex: 1; padding: 28px 0 10px; }
@@ -91,23 +93,55 @@
   .pill a { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 9px 18px; font-size: 14px; }
 
   @media (max-width: 900px) {
-    body { padding-left: 16px; padding-right: 16px; }
-    .burger { display: flex; }
-    .nav { display: none; order: 10; width: 100%; flex-direction: column; flex: none; }
-    .nav.open { display: flex; }
-    .brand { margin-right: 0; gap: 10px; }
-    .brand-name { font-size: 13px; }
-    .controls { margin-left: auto; }
-    .lang-toggle button { padding: 7px 9px; }
-    .header { gap: 10px; }
-    .socials { order: 5; width: 100%; justify-content: center; }
-    .hero { min-height: 520px; padding: 28px 22px 90px; border-radius: 24px; }
-    .join-btn { margin-bottom: 0; }
-    .online { position: static; width: 100%; padding: 0 0 14px; background: none; border-radius: 0; order: -1; }
-    .hero { justify-content: flex-start; }
-    .hero h1 { margin-top: 30px; }
-    .pill { max-width: calc(100% - 24px); white-space: normal; bottom: 14px; font-size: 13px; padding-left: 14px; gap: 8px; }
-    .pill a { white-space: nowrap; padding: 8px 14px; }
+    body { padding-left: 14px; padding-right: 14px; min-height: 100dvh; }
+    .header { padding: 12px 0; gap: 10px; row-gap: 10px; }
+    .brand { margin-right: 0; gap: 10px; min-width: 0; }
+    .logo { width: 40px; height: 40px; border-radius: 12px; font-size: 18px; }
+    .brand-name { font-size: 14px; white-space: nowrap; }
+    .mbtns { display: flex; margin-left: auto; }
+    .round-btn { width: 42px; height: 42px; }
+    .tools { display: none; position: absolute; top: calc(100% - 4px); right: 0; z-index: 50; width: auto;
+      flex-direction: column; align-items: stretch; gap: 14px; padding: 16px;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+    .tools.open { display: flex; animation: pageIn .2s ease both; }
+    .controls { justify-content: space-between; }
+    .lang-toggle button { padding: 9px 14px; font-size: 13px; }
+    .nav { display: none; order: 10; width: 100%; flex: none; flex-direction: column; gap: 4px; padding-top: 4px; }
+    .nav.open { display: flex; animation: pageIn .2s ease both; }
+    .nav-link { width: 100%; text-align: left; padding: 14px 18px; border-radius: 14px; font-size: 16px; background: var(--panel); border: 1px solid var(--line); }
+    .nav-link.active { border-color: var(--accent); }
+    .header > .socials { order: 5; width: 100%; justify-content: center; gap: 12px; }
+    .header > .socials .social-link { width: 44px; height: 44px; }
+
+    main { padding: 16px 0 8px; }
+    .hero { min-height: 0; padding: 18px 18px 20px; border-radius: 24px; justify-content: flex-start; gap: 0; }
+    .online { position: static; order: -1; width: 100%; padding: 0 0 18px; background: none; border-radius: 0; }
+    .online-card { padding: 16px 18px; border-radius: 18px; }
+    .online-row { font-size: 16px; }
+    .bar { margin-top: 12px; }
+    .hero h1 { font-size: clamp(24px, 8vw, 36px); margin: 8px 0 14px; max-width: 100%; overflow-wrap: anywhere; }
+    .hero p { font-size: 15px; margin: 0 0 22px; max-width: 100%; }
+    .join-btn { align-self: stretch; justify-content: center; margin-bottom: 18px; padding: 16px 24px; font-size: 16px; }
+    .pill { position: static; transform: none; align-self: stretch; justify-content: space-between; white-space: normal;
+      max-width: 100%; font-size: 14px; padding: 8px 8px 8px 14px; gap: 10px; }
+    .pill span { flex: 1; min-width: 0; }
+    .pill a { white-space: nowrap; padding: 10px 16px; }
+    .pill button { padding: 6px 8px; }
+
+    .section-head { padding: 24px 0 4px; }
+    .section-head h2 { font-size: 22px; }
+    .faq-item.open .faq-a { max-height: 600px; }
+    .plan { padding: 18px; }
+    .buy-btn, .donate-link-btn { align-self: stretch; justify-content: center; padding: 14px 20px; }
+    .donate-copy { font-size: 12px; padding: 12px; }
+    .banner { margin: 12px auto; border-radius: 8px; }
+  }
+  @media (max-width: 380px) {
+    body { padding-left: 10px; padding-right: 10px; }
+    .brand-name { font-size: 12px; }
+    .logo { width: 36px; height: 36px; font-size: 16px; }
+    .round-btn { width: 40px; height: 40px; }
+    .hero { padding: 14px 14px 16px; border-radius: 20px; }
   }
   @media (prefers-reduced-motion: reduce) { .page.active { animation: none; } }
 
@@ -215,7 +249,7 @@
     <button class="nav-link" data-tab="shop" onclick="setTab('shop')" data-en="Shop" data-ru="Магазин">Магазин</button>
     <button class="nav-link" data-tab="faq" onclick="setTab('faq')" data-en="FAQ" data-ru="Вопросы">Вопросы</button>
     <button class="nav-link" data-tab="donate" onclick="setTab('donate')" data-en="Donate" data-ru="Донат">Донат</button>
-  </nav>
+</nav>
   <div class="socials">
       <a class="social-link" href="#" target="_blank" rel="noopener" aria-label="TikTok">
         <svg viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
@@ -230,13 +264,18 @@
         <svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.51 3.5 12 3.5 12 3.5s-7.51 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14C4.49 20.5 12 20.5 12 20.5s7.51 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.75 15.57V8.43L15.82 12l-6.07 3.57z"/></svg>
       </a>
   </div>
+  <div class="tools" id="tools">
   <div class="controls">
     <div class="lang-toggle" role="group" aria-label="Language">
       <button type="button" data-lang="en" onclick="setLang('en')">EN</button>
       <button type="button" class="active" data-lang="ru" onclick="setLang('ru')">RU</button>
     </div>
     <button class="round-btn" id="theme-btn" type="button" onclick="setTheme(document.documentElement.getAttribute('data-theme')==='light'?'dark':'light')" aria-label="Theme">&#9728;</button>
-    <button class="round-btn burger" type="button" onclick="toggleNav()" aria-label="Menu">&#9776;</button>
+  </div>
+  </div>
+  <div class="mbtns">
+    <button class="round-btn" id="gear-btn" type="button" onclick="toggleTools(event)" aria-label="Settings" aria-expanded="false">&#9881;</button>
+    <button class="round-btn" type="button" onclick="toggleNav()" aria-label="Menu">&#9776;</button>
   </div>
 </header>
 
@@ -257,7 +296,7 @@
         <span data-en="Come in, it's fun here!" data-ru="Заходи, у нас весело!">Заходи, у нас весело!</span>
         <a href="https://discord.gg/WPsWArSH59" target="_blank" rel="noopener" data-en="Join &rarr;" data-ru="Вступить &rarr;">Вступить &rarr;</a>
       </div>
-    </div>
+      </div>
   </section>
 
   <section id="page-faq" class="page">
@@ -417,7 +456,18 @@
     document.getElementById('nav').classList.remove('open');
     window.scrollTo(0, 0);
   }
-  function toggleNav() { document.getElementById('nav').classList.toggle('open'); }
+  function toggleNav() { document.getElementById('tools').classList.remove('open'); document.getElementById('nav').classList.toggle('open'); }
+  function toggleTools(e) {
+    if (e) e.stopPropagation();
+    document.getElementById('nav').classList.remove('open');
+    var t = document.getElementById('tools');
+    var o = t.classList.toggle('open');
+    document.getElementById('gear-btn').setAttribute('aria-expanded', o ? 'true' : 'false');
+  }
+  document.addEventListener('click', function (e) {
+    var t = document.getElementById('tools');
+    if (t.classList.contains('open') && !t.contains(e.target)) t.classList.remove('open');
+  });
   function setTheme(t) {
     document.documentElement.setAttribute('data-theme', t);
     window.starRGB = t === 'light' ? '20,20,20' : '255,255,255';
