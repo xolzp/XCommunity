@@ -1,191 +1,115 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Community X</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #000000;
-    --panel: #0c0c0c;
-    --line: #2a2a2a;
-    --text: #f4f4f6;
-    --text-dim: #96969f;
-    --accent: #ffffff;
-    --accent-dim: #cfcfcf;
-    --accent-ink: #000000;
+    --bg: #050505; --panel: #141414; --line: #262626;
+    --text: #f4f4f4; --text-dim: #9a9a9a;
+    --accent: #ffffff; --accent-dim: #cfcfcf; --accent-ink: #000000;
+    --hero-a: rgba(40,40,40,.72); --hero-b: rgba(6,6,6,.72);
     box-sizing: border-box;
   }
+  :root[data-theme="light"] {
+    --bg: #f5f5f5; --panel: #ffffff; --line: #e3e3e3;
+    --text: #111111; --text-dim: #666666;
+    --accent: #111111; --accent-dim: #333333; --accent-ink: #ffffff;
+    --hero-a: rgba(255,255,255,.85); --hero-b: rgba(222,222,222,.85);
+  }
   * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
+  html, body { margin: 0; }
   body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', -apple-system, sans-serif;
-    min-height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(20px + env(safe-area-inset-bottom, 0px));
-    position: relative;
-    overflow-x: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: 'Onest', -apple-system, sans-serif;
+    min-height: 100vh; display: flex; flex-direction: column;
+    padding: env(safe-area-inset-top, 0px) 24px env(safe-area-inset-bottom, 0px);
+    overflow-x: hidden; transition: background .25s, color .25s;
   }
+  #stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
+  .wrap { width: 100%; max-width: 1200px; margin: 0 auto; }
 
-  #stars {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    display: block;
-  }
-
-  .topbar {
-    width: 100%;
-    max-width: 560px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    z-index: 5;
-  }
-
-  .burger {
-    width: 40px; height: 40px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 4px;
-  }
-  .burger span { width: 18px; height: 2px; background: var(--text); border-radius: 2px; }
-
-  .lang-toggle button {
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    background: transparent;
-    color: var(--text-dim);
-    border: none;
-    border-radius: 999px;
-    padding: 7px 10px;
-    cursor: pointer;
-    transition: background 0.2s, color 0.2s;
-  }
-  .lang-toggle button.active { background: var(--accent); color: var(--accent-ink); }
-  .lang-toggle {
-    display: flex;
-    gap: 2px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 3px;
-  }
-  .burger:focus-visible, .lang-toggle button:focus-visible,
-  .join-btn:focus-visible, .social-link:focus-visible,
-  .buy-btn:focus-visible, .faq-q:focus-visible, .drawer-link:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
-
-  /* SIDE DRAWER */
-  .drawer-overlay {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.6);
-    opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 20;
-  }
-  .drawer-overlay.open { opacity: 1; pointer-events: auto; }
-  .drawer {
-    position: fixed; top: 0; left: 0; height: 100%; width: 240px;
-    background: var(--panel); border-right: 1px solid var(--line);
-    transform: translateX(-100%); transition: transform 0.25s ease;
-    z-index: 21; display: flex; flex-direction: column;
-    padding: calc(20px + env(safe-area-inset-top, 0px)) 16px 20px;
-    gap: 6px;
-  }
-  .drawer.open { transform: translateX(0); }
-  .drawer-close {
-    align-self: flex-end; width: 32px; height: 32px; background: none; border: none;
-    color: var(--text-dim); font-size: 20px; cursor: pointer; margin-bottom: 10px;
-  }
-  .drawer-link {
-    display: block; width: 100%; text-align: left; background: none; border: none;
-    color: var(--text-dim); font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 500;
-    padding: 12px 10px; border-radius: 10px; cursor: pointer;
-  }
-  .drawer-link.active { background: var(--accent); color: var(--accent-ink); }
-
-  main {
-    width: 100%;
-    max-width: 560px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    z-index: 5;
-  }
-
-  .page { display: none; width: 100%; }
-  .page.active {
-    display: flex; flex-direction: column; align-items: center;
-    animation: pageIn 0.35s ease both;
-  }
-  @keyframes pageIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .page.active { animation: none; }
-  }
-
-  /* HOME */
-  #page-home {
-    flex: 1;
-    justify-content: center;
-    text-align: center;
-    gap: 26px;
-    padding: 40px 0;
-  }
-  .server-icon {
-    width: 60px; height: 60px;
-    border-radius: 18px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .server-icon svg { width: 30px; height: 30px; fill: var(--accent); }
-  h1 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    font-size: clamp(28px, 6vw, 40px);
-    letter-spacing: -0.01em;
-    margin: 0;
-    line-height: 1.15;
-  }
-  h1 span { color: var(--text-dim); font-weight: 500; }
-  .join-btn {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: var(--accent); color: var(--accent-ink);
-    font-weight: 600; font-size: 16px;
-    text-decoration: none; padding: 14px 30px;
-    border-radius: 12px; border: none; cursor: pointer;
-    transition: transform 0.15s ease, opacity 0.15s ease;
-  }
-  .join-btn:hover { opacity: 0.85; transform: translateY(-1px); }
-  .join-btn svg { width: 20px; height: 20px; fill: currentColor; }
-  .desc { color: var(--text-dim); font-size: 15px; line-height: 1.6; max-width: 340px; margin: -6px 0 0; }
-
-  .socials { display: flex; gap: 14px; padding: 28px 0 8px; }
-  .social-link {
-    width: 42px; height: 42px; border-radius: 12px;
-    background: var(--panel); border: 1px solid var(--line);
-    display: flex; align-items: center; justify-content: center;
-    transition: border-color 0.15s ease, transform 0.15s ease;
-  }
-  .social-link:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 14px; margin-right: 18px; }
+  .logo { width: 46px; height: 46px; border-radius: 14px; background: var(--accent); color: var(--accent-ink);
+    display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 20px; }
+  .brand-name { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 18px; text-transform: uppercase; letter-spacing: .02em; }
+  .nav { display: flex; gap: 6px; flex: 1; }
+  .nav-link { background: none; border: none; color: var(--text); font-family: 'Onest', sans-serif; font-size: 16px; font-weight: 500;
+    padding: 10px 16px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; }
+  .nav-link:hover { background: var(--panel); }
+  .nav-link.active { background: var(--accent); color: var(--accent-ink); }
+  .socials { display: flex; gap: 10px; }
+  .social-link { width: 44px; height: 44px; border-radius: 50%; background: var(--panel); border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center; transition: transform .15s, border-color .15s; }
+  .social-link:hover { transform: translateY(-2px); border-color: var(--accent); }
   .social-link svg { width: 18px; height: 18px; fill: var(--text); }
+  .controls { display: flex; gap: 8px; align-items: center; }
+  .lang-toggle { display: flex; gap: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .lang-toggle button { font-family: 'Onest', sans-serif; font-size: 13px; font-weight: 600; background: transparent; color: var(--text-dim);
+    border: none; border-radius: 999px; padding: 8px 12px; cursor: pointer; }
+  .lang-toggle button.active { background: var(--accent); color: var(--accent-ink); }
+  .round-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--panel); border: 1px solid var(--line); color: var(--text);
+    font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .burger { display: none; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  main { width: 100%; max-width: 1200px; margin: 0 auto; flex: 1; padding: 28px 0 10px; }
+  .page { display: none; width: 100%; }
+  .page.active { display: flex; flex-direction: column; align-items: center; animation: pageIn .35s ease both; }
+  .page:not(#page-home) { max-width: 640px; margin: 0 auto; }
+  @keyframes pageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .hero { position: relative; width: 100%; min-height: 560px; border-radius: 32px; overflow: hidden;
+    background: linear-gradient(150deg, var(--hero-a), var(--hero-b)); background-size: cover; background-position: center;
+    border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: flex-end; padding: 56px; }
+  .hero.has-img { --text: #fff; --text-dim: #ddd; --accent: #fff; --accent-ink: #000; border: none; }
+  .hero h1 { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: clamp(26px, 5.2vw, 66px); line-height: 1.08;
+    text-transform: uppercase; margin: 0 0 18px; max-width: 900px; }
+  .hero p { color: var(--text-dim); font-size: clamp(15px, 1.8vw, 19px); margin: 0 0 28px; max-width: 520px; line-height: 1.5; }
+  .join-btn { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; background: var(--accent); color: var(--accent-ink);
+    font-weight: 600; font-size: 16px; text-decoration: none; padding: 15px 30px; border-radius: 999px; margin-bottom: 70px; transition: opacity .15s, transform .15s; }
+  .join-btn:hover { opacity: .85; transform: translateY(-1px); }
+  .join-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+  .online { position: absolute; top: 0; right: 0; width: min(380px, 70%); background: var(--bg); border-bottom-left-radius: 28px; padding: 0 0 14px 14px; }
+  .online-card { background: #1c1c1c; color: #fff; border-radius: 22px; padding: 26px 28px; }
+  .online-row { font-size: 18px; display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
+  .online-row b { font-weight: 600; }
+  .online-row .dim { color: #8d8d8d; }
+  .bar { height: 5px; border-radius: 5px; background: #3a3a3a; margin-top: 18px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 2%; background: #fff; border-radius: 5px; transition: width .8s ease; }
+
+  .pill { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px;
+    background: rgba(30,30,30,.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #fff;
+    border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 10px 12px 10px 20px; white-space: nowrap; font-size: 15px; }
+  .pill button { background: none; border: none; color: #fff; font-size: 16px; cursor: pointer; padding: 0 4px; }
+  .pill a { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 9px 18px; font-size: 14px; }
+
+  @media (max-width: 900px) {
+    body { padding-left: 16px; padding-right: 16px; }
+    .burger { display: flex; }
+    .nav { display: none; order: 10; width: 100%; flex-direction: column; flex: none; }
+    .nav.open { display: flex; }
+    .brand { margin-right: 0; gap: 10px; }
+    .brand-name { font-size: 13px; }
+    .controls { margin-left: auto; }
+    .lang-toggle button { padding: 7px 9px; }
+    .header { gap: 10px; }
+    .socials { order: 5; width: 100%; justify-content: center; }
+    .hero { min-height: 520px; padding: 28px 22px 90px; border-radius: 24px; }
+    .join-btn { margin-bottom: 0; }
+    .online { position: static; width: 100%; padding: 0 0 14px; background: none; border-radius: 0; order: -1; }
+    .hero { justify-content: flex-start; }
+    .hero h1 { margin-top: 30px; }
+    .pill { max-width: calc(100% - 24px); white-space: normal; bottom: 14px; font-size: 13px; padding-left: 14px; gap: 8px; }
+    .pill a { white-space: nowrap; padding: 8px 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .page.active { animation: none; } }
 
   /* FAQ + SHOP shared heading */
   .section-head { text-align: center; padding: 44px 0 8px; }
@@ -235,37 +159,15 @@
   .buy-btn:hover { opacity: 0.85; }
   .plan-note { font-size: 12px; color: var(--text-dim); opacity: 0.7; }
 
-  /* MOBILE ADAPTIVE BANNER (bottom) */
+  /* BANNERS (max 728x90, standard Google leaderboard size) */
   .banner {
-    display: none;
-    width: 100%;
-    max-width: 320px;
-    margin: 12px auto 0;
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    background: var(--panel);
-    z-index: 5;
-    position: relative;
-    transition: border-color 0.15s ease, transform 0.15s ease;
+    display: none; width: 100%; max-width: 728px; aspect-ratio: 728 / 90;
+    margin: 16px auto; border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--line); background: var(--panel); z-index: 5; position: relative;
   }
   .banner.has-img { display: block; }
-  .banner a {
-    display: block;
-    width: 100%;
-    height: auto;
-    cursor: pointer;
-  }
-  .banner:hover {
-    border-color: var(--accent);
-    transform: translateY(-1px);
-  }
-  .banner img {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-  }
+  .banner a, .banner img { display: block; width: 100%; height: 100%; }
+  .banner img { object-fit: cover; }
 
   /* DONATE */
   #page-donate { gap: 0; padding-bottom: 30px; }
@@ -285,7 +187,7 @@
   }
   .donate-link-btn:hover { opacity: 0.85; }
   .donate-copy {
-    width: 100%; background: #000000; border: 1px solid var(--line); border-radius: 10px;
+    width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
     color: var(--text); font-family: 'Inter', monospace; font-size: 13px;
     padding: 10px 12px; cursor: pointer; text-align: left; word-break: break-all;
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -299,50 +201,22 @@
   .donate-soon-badge { font-size: 12px; color: var(--accent); font-weight: 600; }
 
   @media (prefers-reduced-motion: reduce) {
-    .join-btn, .social-link, .buy-btn, .faq-a, .drawer, .drawer-overlay, .banner { transition: none; }
+    .join-btn, .social-link, .buy-btn, .faq-a { transition: none; }
   }
 </style>
 </head>
 <body>
-
 <canvas id="stars"></canvas>
 
-<div class="topbar">
-  <button class="burger" type="button" onclick="openDrawer()" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-  <div class="lang-toggle" role="group" aria-label="Language">
-    <button type="button" class="active" data-lang="en" onclick="setLang('en')">EN</button>
-    <button type="button" data-lang="ru" onclick="setLang('ru')">RU</button>
-  </div>
-</div>
-
-<div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
-<nav class="drawer" id="drawer" role="dialog" aria-label="Sections">
-  <button class="drawer-close" type="button" onclick="closeDrawer()" aria-label="Close">✕</button>
-  <button class="drawer-link active" data-tab="home" onclick="setTab('home')" data-en="Home" data-ru="Главная">Home</button>
-  <button class="drawer-link" data-tab="faq" onclick="setTab('faq')" data-en="FAQ" data-ru="Вопросы">FAQ</button>
-  <button class="drawer-link" data-tab="shop" onclick="setTab('shop')" data-en="Shop" data-ru="Магазин">Shop</button>
-  <button class="drawer-link" data-tab="donate" onclick="setTab('donate')" data-en="Donate" data-ru="Донат">Donate</button>
-</nav>
-
-<main>
-
-  <section id="page-home" class="page active">
-    <div class="server-icon">
-      <svg viewBox="0 0 24 24"><path d="M20.317 4.492c-1.53-.69-3.17-1.2-4.885-1.49a.075.075 0 0 0-.079.036c-.21.375-.444.864-.608 1.25-1.844-.276-3.68-.276-5.487 0-.164-.39-.405-.875-.617-1.25a.077.077 0 0 0-.079-.036 19.736 19.736 0 0 0-4.885 1.49.07.07 0 0 0-.032.027C.533 9.093-.319 13.555.099 17.961a.08.08 0 0 0 .031.055 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.076.076 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.094-.838-9.52-3.549-13.442a.061.061 0 0 0-.031-.028zM8.02 15.278c-1.182 0-2.157-1.069-2.157-2.38 0-1.312.956-2.38 2.157-2.38 1.21 0 2.176 1.077 2.157 2.38 0 1.311-.956 2.38-2.157 2.38zm7.975 0c-1.183 0-2.157-1.069-2.157-2.38 0-1.312.955-2.38 2.157-2.38 1.21 0 2.176 1.077 2.157 2.38 0 1.311-.947 2.38-2.157 2.38z"/></svg>
-    </div>
-
-    <h1>Community X</h1>
-
-    <a class="join-btn" href="https://discord.gg/MnkYAVhwV6" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M20.317 4.492c-1.53-.69-3.17-1.2-4.885-1.49a.075.075 0 0 0-.079.036c-.21.375-.444.864-.608 1.25-1.844-.276-3.68-.276-5.487 0-.164-.39-.405-.875-.617-1.25a.077.077 0 0 0-.079-.036 19.736 19.736 0 0 0-4.885 1.49.07.07 0 0 0-.032.027C.533 9.093-.319 13.555.099 17.961a.08.08 0 0 0 .031.055 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.076.076 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.094-.838-9.52-3.549-13.442a.061.061 0 0 0-.031-.028zM8.02 15.278c-1.182 0-2.157-1.069-2.157-2.38 0-1.312.956-2.38 2.157-2.38 1.21 0 2.176 1.077 2.157 2.38 0 1.311-.956 2.38-2.157 2.38zm7.975 0c-1.183 0-2.157-1.069-2.157-2.38 0-1.312.955-2.38 2.157-2.38 1.21 0 2.176 1.077 2.157 2.38 0 1.311-.947 2.38-2.157 2.38z"/></svg>
-      <span data-en="Join Discord" data-ru="Присоединиться">Join Discord</span>
-    </a>
-
-    <p class="desc" data-en="A fun Discord server for finding friends, hanging out, and gaming together." data-ru="Весёлый Discord-сервер для поиска друзей, общения и игр вместе.">A fun Discord server for finding friends, hanging out, and gaming together.</p>
-
-    <div class="socials">
+<header class="wrap header">
+  <div class="brand"><div class="logo">X</div><span class="brand-name">Community X</span></div>
+  <nav class="nav" id="nav">
+    <button class="nav-link active" data-tab="home" onclick="setTab('home')" data-en="Home" data-ru="Главная">Главная</button>
+    <button class="nav-link" data-tab="shop" onclick="setTab('shop')" data-en="Shop" data-ru="Магазин">Магазин</button>
+    <button class="nav-link" data-tab="faq" onclick="setTab('faq')" data-en="FAQ" data-ru="Вопросы">Вопросы</button>
+    <button class="nav-link" data-tab="donate" onclick="setTab('donate')" data-en="Donate" data-ru="Донат">Донат</button>
+  </nav>
+  <div class="socials">
       <a class="social-link" href="#" target="_blank" rel="noopener" aria-label="TikTok">
         <svg viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
       </a>
@@ -355,6 +229,34 @@
       <a class="social-link" href="#" target="_blank" rel="noopener" aria-label="YouTube">
         <svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.51 3.5 12 3.5 12 3.5s-7.51 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14C4.49 20.5 12 20.5 12 20.5s7.51 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.75 15.57V8.43L15.82 12l-6.07 3.57z"/></svg>
       </a>
+  </div>
+  <div class="controls">
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-lang="en" onclick="setLang('en')">EN</button>
+      <button type="button" class="active" data-lang="ru" onclick="setLang('ru')">RU</button>
+    </div>
+    <button class="round-btn" id="theme-btn" type="button" onclick="setTheme(document.documentElement.getAttribute('data-theme')==='light'?'dark':'light')" aria-label="Theme">&#9728;</button>
+    <button class="round-btn burger" type="button" onclick="toggleNav()" aria-label="Menu">&#9776;</button>
+  </div>
+</header>
+
+<div class="banner" id="banner-top"></div>
+
+<main>
+  <section id="page-home" class="page active">
+    <div class="hero" id="hero">
+      <div class="online" id="online"><div class="online-card">
+        <div class="online-row"><span data-en="Online —" data-ru="Онлайн —">Онлайн —</span> <b id="on-now">…</b> <span class="dim">/ <span id="on-total">…</span></span></div>
+        <div class="bar"><i id="bar-fill"></i></div>
+      </div></div>
+      <h1 data-en="Everyone finds<br>friends here" data-ru="Здесь каждый<br>находит друзей">Здесь каждый<br>находит друзей</h1>
+      <p data-en="A fun Discord server for finding friends, hanging out, and gaming together." data-ru="Весёлый Discord-сервер для поиска друзей, общения и игр вместе.">Весёлый Discord-сервер для поиска друзей, общения и игр вместе.</p>
+      <a class="join-btn" href="https://discord.gg/WPsWArSH59" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.317 4.492c-1.53-.69-3.17-1.2-4.885-1.49a.075.075 0 0 0-.079.036c-.21.375-.444.864-.608 1.25-1.844-.276-3.68-.276-5.487 0-.164-.39-.405-.875-.617-1.25a.077.077 0 0 0-.079-.036 19.736 19.736 0 0 0-4.885 1.49.07.07 0 0 0-.032.027C.533 9.093-.319 13.555.099 17.961a.08.08 0 0 0 .031.055 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.076.076 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.094-.838-9.52-3.549-13.442a.061.061 0 0 0-.031-.028zM8.02 15.278c-1.182 0-2.157-1.069-2.157-2.38 0-1.312.956-2.38 2.157-2.38 1.21 0 2.176 1.077 2.157 2.38 0 1.311-.956 2.38-2.157 2.38zm7.975 0c-1.183 0-2.157-1.069-2.157-2.38 0-1.312.955-2.38 2.157-2.38 1.21 0 2.176 1.077 2.157 2.38 0 1.311-.947 2.38-2.157 2.38z"/></svg> <span data-en="Join Discord" data-ru="Присоединиться">Присоединиться</span></a>
+      <div class="pill" id="pill">
+        <button type="button" onclick="document.getElementById('pill').style.display='none'" aria-label="Close">&#10005;</button>
+        <span data-en="Come in, it's fun here!" data-ru="Заходи, у нас весело!">Заходи, у нас весело!</span>
+        <a href="https://discord.gg/WPsWArSH59" target="_blank" rel="noopener" data-en="Join &rarr;" data-ru="Вступить &rarr;">Вступить &rarr;</a>
+      </div>
     </div>
   </section>
 
@@ -418,7 +320,7 @@
           <li data-en="Access to VIP-only channels" data-ru="Доступ к VIP-каналам">Access to VIP-only channels</li>
           <li data-en="Higher upload limit for clips and files" data-ru="Больший лимит на загрузку файлов и клипов">Higher upload limit for clips and files</li>
         </ul>
-        <a class="buy-btn" href="https://discord.gg/MnkYAVhwV6" target="_blank" rel="noopener" data-en="Get VIP" data-ru="Купить VIP">Get VIP</a>
+        <a class="buy-btn" href="https://discord.gg/WPsWArSH59" target="_blank" rel="noopener" data-en="Get VIP" data-ru="Купить VIP">Get VIP</a>
       </div>
       <div class="plan featured">
         <div class="plan-top">
@@ -430,7 +332,7 @@
           <li data-en="Exclusive Premium-only channels" data-ru="Эксклюзивные Premium-каналы">Exclusive Premium-only channels</li>
           <li data-en="Priority support from the team" data-ru="Приоритетная поддержка от команды">Priority support from the team</li>
         </ul>
-        <a class="buy-btn" href="https://discord.gg/MnkYAVhwV6" target="_blank" rel="noopener" data-en="Get Premium" data-ru="Купить Premium">Get Premium</a>
+        <a class="buy-btn" href="https://discord.gg/WPsWArSH59" target="_blank" rel="noopener" data-en="Get Premium" data-ru="Купить Premium">Get Premium</a>
       </div>
     </div>
     <p class="plan-note" data-en="Purchases are handled inside the Discord server." data-ru="Покупки оформляются прямо на Discord-сервере.">Purchases are handled inside the Discord server.</p>
@@ -507,29 +409,52 @@
   }
   setLang('ru');
 
-  // tabs + side drawer
+  // tabs, nav, theme
+  window.starRGB = '255,255,255';
   function setTab(tab) {
-    document.querySelectorAll('.page').forEach(function(p) {
-      p.classList.toggle('active', p.id === 'page-' + tab);
-    });
-    document.querySelectorAll('.drawer-link').forEach(function(btn) {
-      btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
-    });
-    closeDrawer();
+    document.querySelectorAll('.page').forEach(function(p) { p.classList.toggle('active', p.id === 'page-' + tab); });
+    document.querySelectorAll('.nav-link').forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-tab') === tab); });
+    document.getElementById('nav').classList.remove('open');
+    window.scrollTo(0, 0);
   }
-  function openDrawer() {
-    document.getElementById('drawer').classList.add('open');
-    document.getElementById('drawer-overlay').classList.add('open');
+  function toggleNav() { document.getElementById('nav').classList.toggle('open'); }
+  function setTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    window.starRGB = t === 'light' ? '20,20,20' : '255,255,255';
+    document.getElementById('theme-btn').textContent = t === 'light' ? '\u263E' : '\u2600';
+    try { localStorage.setItem('theme', t); } catch (e) {}
   }
-  function closeDrawer() {
-    document.getElementById('drawer').classList.remove('open');
-    document.getElementById('drawer-overlay').classList.remove('open');
-  }
+  (function () { var t = 'dark'; try { t = localStorage.getItem('theme') || 'dark'; } catch (e) {} setTheme(t); })();
+
+  // ===================================================================
+  // HERO background image (optional). Paste an image URL, or leave empty.
+  // ===================================================================
+  var HERO_IMAGE = "";
+  (function () {
+    var hero = document.getElementById('hero');
+    if (HERO_IMAGE) {
+      hero.style.backgroundImage = 'linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65)), url("' + HERO_IMAGE + '")';
+      hero.classList.add('has-img');
+    }
+  })();
+
+  // live online counter from the Discord invite
+  fetch('https://discord.com/api/v9/invites/WPsWArSH59?with_counts=true')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var on = d.approximate_presence_count, total = d.approximate_member_count;
+      if (!on || !total) throw 0;
+      document.getElementById('on-now').textContent = on;
+      document.getElementById('on-total').textContent = total;
+      document.getElementById('bar-fill').style.width = Math.max(2, Math.min(100, on / total * 100)) + '%';
+    })
+    .catch(function () { document.getElementById('online').style.display = 'none'; });
 
   // donate: copy wallet address to clipboard
   function copyAddr(btn, addr) {
     var done = function () {
       var icon = btn.querySelector('.copy-icon');
+      var prev = icon.textContent;
       btn.classList.add('copied');
       icon.textContent = currentLang === 'ru' ? 'скопировано ✓' : 'copied ✓';
       setTimeout(function () {
@@ -564,48 +489,32 @@
   }
 
   // ===================================================================
-  // MOBILE ADAPTIVE BANNER (bottom) — mobile banner width (320px max),
-  // preserves full image without cropping or upscaling past natural size.
+  // BANNERS — one at the top, one at the bottom. Paste an image URL into
+  // "image" (and optionally a click-through URL into "link"). Leave
+  // "image" empty and that banner stays hidden. Max size 728x90.
   // ===================================================================
-  var BANNER = {
-    image: "https://cdn.discordapp.com/attachments/1543317422176477195/1573467616410996806/discord-temp-8AC344DE-BE01-4FF8-9ACE-89CF2B86AC55.jpg?ex=6b021d69&is=6b00cbe9&hm=9eb3138865c64ac23d0be1de0cf8482bf0e24770e3cee613350da6dccf358bdd",
-    link: "https://discord.gg/lost-empire",
-    maxWidth: 320
+  var BANNERS = {
+    top:    { image: "https://cdn.discordapp.com/attachments/1543317422176477195/1573268392826245251/Untitled25_20261119174813.png?ex=6b0163de&is=6b00125e&hm=e7c63a770d25a7f8783fed0e81e4b6c5c8f101a99b5178dc6bf7ef1a763fe82d", link: "" },
+    bottom: { image: "", link: "" }
   };
-
-  function fitMobileBanner(box, img) {
-    var availableWidth = Math.max(180, window.innerWidth - 40);
-    var cap = BANNER.maxWidth || 320;
-    var targetWidth = img.naturalWidth
-      ? Math.min(availableWidth, cap, img.naturalWidth)
-      : Math.min(availableWidth, cap);
-    box.style.maxWidth = targetWidth + 'px';
-  }
-
-  (function initBottomBanner() {
-    var box = document.getElementById('banner-bottom');
-    if (!BANNER.image || !box) return;
+  Object.keys(BANNERS).forEach(function (pos) {
+    var cfg = BANNERS[pos];
+    var box = document.getElementById('banner-' + pos);
+    if (!cfg.image || !box) return;
     var img = new Image();
     img.alt = 'Banner';
     img.onload = function () {
-      if (BANNER.link) {
+      if (cfg.link) {
         var a = document.createElement('a');
-        a.href = BANNER.link;
-        a.target = '_blank';
-        a.rel = 'noopener sponsored';
-        a.appendChild(img);
-        box.appendChild(a);
+        a.href = cfg.link; a.target = '_blank'; a.rel = 'noopener sponsored';
+        a.appendChild(img); box.appendChild(a);
       } else {
         box.appendChild(img);
       }
-      fitMobileBanner(box, img);
       box.classList.add('has-img');
-      window.addEventListener('resize', function () {
-        fitMobileBanner(box, img);
-      });
     };
-    img.src = BANNER.image;
-  })();
+    img.src = cfg.image;
+  });
 
   // animated starfield
   (function () {
@@ -640,7 +549,7 @@
         var twinkle = reduceMotion ? 0.7 : 0.4 + 0.6 * Math.abs(Math.sin(s.phase + t * s.speed));
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255,255,255,' + twinkle.toFixed(3) + ')';
+        ctx.fillStyle = 'rgba(' + window.starRGB + ',' + twinkle.toFixed(3) + ')';
         ctx.fill();
       }
       if (!reduceMotion) requestAnimationFrame(draw);
@@ -648,6 +557,5 @@
     requestAnimationFrame(draw);
   })();
 </script>
-
 </body>
 </html>
